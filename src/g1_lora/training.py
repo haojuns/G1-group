@@ -30,6 +30,10 @@ def build_training_args(cfg: dict[str, Any], metric_name: str) -> TrainingArgume
         "report_to": train_cfg.get("report_to", "none"),
         "seed": int(cfg.get("seed", 42)),
     }
+    if "max_steps" in train_cfg:
+        kwargs["max_steps"] = int(train_cfg["max_steps"])
+    if "disable_tqdm" in train_cfg:
+        kwargs["disable_tqdm"] = bool(train_cfg["disable_tqdm"])
     signature = inspect.signature(TrainingArguments.__init__)
     if "eval_strategy" in signature.parameters:
         kwargs["eval_strategy"] = train_cfg.get("eval_strategy", "epoch")
@@ -58,12 +62,18 @@ def train_and_evaluate(
     task_name = cfg["task_name"].lower()
     metric_name = primary_metric_name(task_name)
     split_name = validation_split_name(task_name)
+    train_dataset = tokenized["train"]
+    eval_dataset = tokenized[split_name]
+    if cfg.get("max_train_samples"):
+        train_dataset = train_dataset.select(range(min(int(cfg["max_train_samples"]), len(train_dataset))))
+    if cfg.get("max_eval_samples"):
+        eval_dataset = eval_dataset.select(range(min(int(cfg["max_eval_samples"]), len(eval_dataset))))
 
     trainer = Trainer(
         model=model,
         args=build_training_args(cfg, metric_name),
-        train_dataset=tokenized["train"],
-        eval_dataset=tokenized[split_name],
+        train_dataset=train_dataset,
+        eval_dataset=eval_dataset,
         data_collator=data_collator,
         compute_metrics=build_compute_metrics(task_name),
     )

@@ -59,6 +59,20 @@ pip install -r requirements.txt
 
 If students use a conda environment instead, only `pip install -r requirements.txt` is required after activating it.
 
+## Quick Local Check
+
+To quickly verify that the code can run and produce result files, use the smoke-test config:
+
+```bash
+python scripts/train_lora.py --config configs/smoke_sst2.yaml
+```
+
+This runs only two training steps on a small SST-2 subset. The result file is:
+
+```text
+outputs/results/smoke_sst2.json
+```
+
 ## Model Files
 
 The default configs assume BERT-base is stored locally at:

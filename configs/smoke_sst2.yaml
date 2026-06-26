@@ -1,0 +1,36 @@
+task_name: sst2
+model_name_or_path: bert-base-uncased
+local_files_only: false
+data_cache_dir: data/hf_cache
+max_length: 64
+max_train_samples: 64
+max_eval_samples: 64
+seed: 42
+
+output_dir: outputs/adapters/smoke_sst2
+result_path: outputs/results/smoke_sst2.json
+
+lora:
+  r: 4
+  lora_alpha: 8
+  lora_dropout: 0.1
+  bias: none
+  target_modules:
+    - query
+    - value
+  modules_to_save:
+    - classifier
+
+training:
+  learning_rate: 0.0002
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 16
+  num_train_epochs: 1
+  max_steps: 2
+  weight_decay: 0.0
+  logging_steps: 1
+  eval_strategy: steps
+  save_strategy: steps
+  load_best_model_at_end: false
+  disable_tqdm: true
+  report_to: none
