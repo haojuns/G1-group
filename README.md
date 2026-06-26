@@ -51,7 +51,7 @@ This sample code provides:
 Create an environment and install dependencies:
 
 ```bash
-cd "/home/chefang9/G1 group"
+cd G1-group
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -64,7 +64,7 @@ If students use a conda environment instead, only `pip install -r requirements.t
 The default configs assume BERT-base is stored locally at:
 
 ```text
-G1 group/models/bert-base-uncased/
+models/bert-base-uncased/
 ```
 
 The folder should contain the Hugging Face BERT-base files, for example:
@@ -88,7 +88,7 @@ local_files_only: false
 The same rule applies to datasets. The scripts download GLUE through `datasets` and cache it under:
 
 ```text
-G1 group/data/hf_cache/
+data/hf_cache/
 ```
 
 If you send the GLUE cache to students, ask them to place it under `data/hf_cache/`.
